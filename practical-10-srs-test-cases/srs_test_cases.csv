@@ -1,0 +1,19 @@
+TestCaseID,SRSRef,Objective,Input,ExpectedStatus,ExpectedResult,ActualStatus
+TC-SRS-01,FR-1,Register valid user,"username=alice_01, displayName=Alice Sharma, email=alice@example.com, password=Password1",201,User created with bearer token,Pass
+TC-SRS-02,FR-1,Reject duplicate username,"username=alice_01, email=alice2@example.com, password=Password1",409,Username already exists,Pass
+TC-SRS-03,FR-1,Reject password without digit,"username=charlie1, email=c@example.com, password=PasswordOnly",400,Password requires letter and number,Pass
+TC-SRS-04,FR-2,Login with email and valid password,"username=alice@example.com, password=Password1",200,Token issued and status online,Pass
+TC-SRS-05,FR-2,Lockout after 5 failed login attempts,"username=bob_02, 5 wrong passwords then correct",423,Account temporarily locked,Pass
+TC-SRS-06,FR-3,Logout invalidates active token,"POST /api/auth/logout then GET /api/auth/me",401,Token rejected after logout,Pass
+TC-SRS-07,FR-4,Update presence status,"PATCH /api/users/status status=busy",200,Status updated and broadcast,Pass
+TC-SRS-08,FR-5,Create public room,"name=se-lab, type=public",201,Public room created,Pass
+TC-SRS-09,FR-5,Reject duplicate room name,"name=general, type=public",409,Room name conflict,Pass
+TC-SRS-10,FR-6,Block uninvited private room join,"Bob joins Alice private room core-team",403,Cannot join private room without invitation,Pass
+TC-SRS-11,FR-6,Invite user to private room,"Alice invites Bob to core-team",200,Bob added to members,Pass
+TC-SRS-12,FR-7,Real-time room message WebSocket push,"Alice sends Hello team from Alice to room_general",201,Persisted and pushed via WebSocket,Pass
+TC-SRS-13,FR-8,Send and fetch direct message,"Alice sends Private ping for Bob to Bob",201,DM saved and readable by both,Pass
+TC-SRS-14,FR-8,Reject direct message to self,"Alice sends DM to Alice",400,Cannot send direct message to yourself,Pass
+TC-SRS-15,FR-9,Search room messages by keyword,"GET /api/rooms/room_general/messages?q=Alice",200,Filtered message list returned,Pass
+TC-SRS-16,FR-10,Block unauthorized message deletion,"Bob deletes Alice message",403,Not authorized to delete message,Pass
+TC-SRS-17,FR-10,Allow sender to delete own message,"Alice deletes own message",200,Message removed and delete event broadcast,Pass
+TC-SRS-18,NFR-2,Reject invalid WebSocket token,"WS connect /ws?token=invalid",4001,Connection closed as Unauthorized,Pass

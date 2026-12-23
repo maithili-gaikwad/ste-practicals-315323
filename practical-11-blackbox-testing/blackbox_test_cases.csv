@@ -1,0 +1,26 @@
+TestCaseID,FieldOrFeature,Technique,TestInput,ExpectedOutcome,Status
+TC-BB-01,Username,BVA (Min-1),ab,Invalid (400),Pass
+TC-BB-02,Username,BVA (Min),abc,Valid,Pass
+TC-BB-03,Username,BVA (Max),user_name_1234567890,Valid,Pass
+TC-BB-04,Username,BVA (Max+1),user_name_12345678901,Invalid (400),Pass
+TC-BB-05,Username,ECP (Invalid Chars),bad user!,Invalid (400),Pass
+TC-BB-06,Password,BVA (Min-1),Pass123,Invalid (400),Pass
+TC-BB-07,Password,BVA (Min),Pass1234,Valid,Pass
+TC-BB-08,Password,ECP (No Digit),abcdefgh,Invalid (400),Pass
+TC-BB-09,Password,ECP (No Letter),12345678,Invalid (400),Pass
+TC-BB-10,Password,BVA (Max),63*'a'+'1',Valid,Pass
+TC-BB-11,Password,BVA (Max+1),64*'a'+'1',Invalid (400),Pass
+TC-BB-12,Message,BVA (Min-1),"",Invalid (400),Pass
+TC-BB-13,Message,Error Guessing,"     ",Invalid (400),Pass
+TC-BB-14,Message,BVA (Min),A,Valid (201),Pass
+TC-BB-15,Message,BVA (Max),1000*'x',Valid (201),Pass
+TC-BB-16,Message,BVA (Max+1),1001*'x',Invalid (400),Pass
+TC-BB-17,RoomName,BVA (Min-1),a,Invalid (400),Pass
+TC-BB-18,RoomName,BVA (Min),qa,Valid,Pass
+TC-BB-19,RoomName,BVA (Max),40*'r',Valid,Pass
+TC-BB-20,RoomName,BVA (Max+1),41*'r',Invalid (400),Pass
+TC-BB-21,RoomName,ECP (Invalid Chars),room@invalid!,Invalid (400),Pass
+TC-BB-22,LoginLockout,State Transition,4 failed then 1 valid login,Success (200),Pass
+TC-BB-23,LoginLockout,State Transition,5 failed then 1 valid login,Locked (423),Pass
+TC-BB-24,MessageXSS,Error Guessing,<script>alert(1)</script>,Rendered safely as text,Pass
+TC-BB-25,RateLimit,BVA (16th in 10s),16 rapid messages,16th rejected (429),Pass

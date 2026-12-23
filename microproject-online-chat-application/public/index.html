@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickChat - Online Chat Application</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand">
+        <div class="brand-badge">QC</div>
+        <div>
+          <h1>QuickChat</h1>
+          <p>Real-time team and direct messaging</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tab-login" class="tab-btn active" type="button">Sign In</button>
+        <button id="tab-register" class="tab-btn" type="button">Create Account</button>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <label>
+          <span>Username or Email</span>
+          <input id="login-username" type="text" required autocomplete="username" placeholder="Enter username or email">
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter password">
+        </label>
+        <p id="login-error" class="form-error" hidden></p>
+        <button type="submit" class="btn-primary">Sign In</button>
+      </form>
+
+      <form id="register-form" class="auth-form" hidden>
+        <label>
+          <span>Username</span>
+          <input id="reg-username" type="text" required minlength="3" maxlength="20" placeholder="letters, numbers, underscores">
+        </label>
+        <label>
+          <span>Display Name</span>
+          <input id="reg-display-name" type="text" required minlength="2" maxlength="40" placeholder="Your name">
+        </label>
+        <label>
+          <span>Email</span>
+          <input id="reg-email" type="email" required placeholder="you@example.com">
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="reg-password" type="password" required minlength="8" maxlength="64" placeholder="Min 8 chars, letters and numbers">
+        </label>
+        <p id="register-error" class="form-error" hidden></p>
+        <button type="submit" class="btn-primary">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="chat-screen" class="chat-layout" hidden>
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-inline">
+          <span class="brand-badge small">QC</span>
+          <span class="brand-title">QuickChat</span>
+        </div>
+        <button id="btn-logout" class="btn-ghost" type="button">Logout</button>
+      </div>
+
+      <div class="profile-bar">
+        <div class="profile-info">
+          <span id="current-user-dot" class="status-dot online"></span>
+          <div>
+            <div id="current-display-name" class="profile-name"></div>
+            <div id="current-username" class="profile-handle"></div>
+          </div>
+        </div>
+        <select id="status-select" aria-label="Presence Status">
+          <option value="online">Online</option>
+          <option value="away">Away</option>
+          <option value="busy">Busy</option>
+        </select>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-header">
+          <span>CHANNELS</span>
+          <button id="btn-new-room" class="btn-icon" type="button" title="Create Channel">+</button>
+        </div>
+        <ul id="room-list" class="nav-list"></ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-header">
+          <span>DIRECT MESSAGES</span>
+        </div>
+        <ul id="user-list" class="nav-list"></ul>
+      </div>
+    </aside>
+
+    <main class="chat-main">
+      <header class="chat-header">
+        <div>
+          <h2 id="active-title"># general</h2>
+          <p id="active-subtitle" class="chat-subtitle">Select a channel or user to start chatting</p>
+        </div>
+        <div class="header-actions">
+          <input id="search-input" type="search" placeholder="Search messages...">
+          <button id="btn-join-room" class="btn-secondary" type="button" hidden>Join Channel</button>
+        </div>
+      </header>
+
+      <section id="message-list" class="message-list" aria-live="polite"></section>
+
+      <div id="typing-indicator" class="typing-indicator"></div>
+
+      <form id="message-form" class="message-composer">
+        <input id="message-input" type="text" maxlength="1000" placeholder="Write a message..." autocomplete="off">
+        <button type="submit" class="btn-primary">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <div id="room-modal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <h3>Create New Channel</h3>
+      <form id="create-room-form">
+        <label>
+          <span>Channel Name</span>
+          <input id="room-name" type="text" required minlength="2" maxlength="40" placeholder="e.g. design-reviews">
+        </label>
+        <label>
+          <span>Description</span>
+          <input id="room-description" type="text" maxlength="200" placeholder="Optional short description">
+        </label>
+        <label>
+          <span>Visibility</span>
+          <select id="room-type">
+            <option value="public">Public</option>
+            <option value="private">Private</option>
+          </select>
+        </label>
+        <p id="room-error" class="form-error" hidden></p>
+        <div class="modal-actions">
+          <button id="btn-cancel-room" class="btn-ghost" type="button">Cancel</button>
+          <button type="submit" class="btn-primary">Create</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
